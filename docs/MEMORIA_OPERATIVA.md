@@ -12,12 +12,12 @@ Decisiones confirmadas: `docs/DECISIONES.md`.
 
 ## 1. Estado actual
 
-**Actualizado:** 2026-11-28 · **Base:** `main` @ `2d915f6` (merge PR #19)
+**Actualizado:** 2026-11-28 · **Base:** `main` @ `963e364` (merge PR #20)
 
 | Aspecto | Estado | Evidencia |
 |---|---|---|
 | Publicación | GitHub Pages desde `main` (raíz). | D-01; workflow de Pages |
-| Dominio | `CNAME` = `incotic.com` en `main`. Canonical, OG, JSON-LD, sitemap y robots pasan a `incotic.com` en PR #20 (pendiente de fusión). DNS, *Custom domain* y HTTPS **no verificados**. | Issue #16, PR #20 |
+| Dominio | `CNAME` = `incotic.com` en `main`. Canonical, OG, JSON-LD, sitemap y robots usan `incotic.com` (PR #20 fusionado, `963e364`). DNS, *Custom domain* y HTTPS **no verificados**. | Issue #16, PR #20 |
 | Riesgo dominio | Con `CNAME` activo, GitHub Pages redirige `medinacaj.github.io/incotic/` a `incotic.com`; si el DNS no está listo, el sitio puede no abrir. **No verificado.** | Issue #16 |
 | Pruebas | `tests/smoke.mjs` (estático) y `tests/browser-smoke.py` (Chromium, 8 rutas, 4 anchos) en CI. | `site-qa.yml`, `browser-qa.yml` |
 | Protección de `main` | `protected: false` (sin reglas de rama). | Issue #13 |
@@ -27,7 +27,7 @@ Decisiones confirmadas: `docs/DECISIONES.md`.
 
 | Ref. | Qué es | Estado | Siguiente paso |
 |---|---|---|---|
-| Issue #16 / PR #20 | Dominio `incotic.com` en canonical, OG, JSON-LD, sitemap, robots y 7 servicios. Reemplaza al PR #17 (cerrado, en conflicto). | Rama `fix/dominio-incotic`; pruebas locales OK. | Fusionar con autorización (D-14). Luego el responsable configura DNS según `docs/DOMINIO_NAMECHEAP_GITHUB_PAGES.md` (no tocar MX/TXT). |
+| Issue #16 | Dominio `incotic.com`. Metadatos ya alineados (PR #20 fusionado). | Falta DNS/HTTPS del responsable; no verificable desde el entorno. | El responsable configura DNS según `docs/DOMINIO_NAMECHEAP_GITHUB_PAGES.md` (no tocar MX/TXT). |
 | Issue #13 | Auditoría web v3.0 (WCAG manual, CWV, licencias de imágenes, cabeceras, protección de rama). | Abierta; QA automatizado ya integrado (PR #15). | Atacar tareas P1/P2 pendientes del Issue, una por PR. |
 
 **Ramas antiguas sin PR abierto** (ya fusionadas o descartadas; no reutilizar): `fix/*`, `feat/sombras`,
@@ -51,10 +51,10 @@ Decisiones confirmadas: `docs/DECISIONES.md`.
 
 ## 4. Siguiente acción concreta
 
-1. **Responsable:** autorizar la fusión del PR #20 y configurar el DNS de `incotic.com` siguiendo
+1. **Responsable:** configurar el DNS de `incotic.com` siguiendo
    `docs/DOMINIO_NAMECHEAP_GITHUB_PAGES.md`; luego activar *Enforce HTTPS* en Settings → Pages.
 2. **Agente siguiente:** verificar en navegador real `https://incotic.com/`, las 7 rutas de servicio y la redirección
-   de `www`; registrar la evidencia en el Issue #16 y cerrarlo si cumple. Después, atacar la primera tarea P1 del Issue #13.
+   de `www`; registrar la evidencia en el Issue #16 y cerrarlo si cumple. El inventario P1 estático del Issue #13 ya está hecho (bitácora 2026-11-28); siguiente: P2 de WCAG manual, CWV, licencias de imágenes y protección de `main`.
 
 ## 5. Verificación rápida
 
@@ -79,6 +79,14 @@ Formato obligatorio de cada entrada — copiar y completar:
 - Pendiente / cambios sin fusionar:
 - Siguiente acción:
 ```
+
+### 2026-11-28 · Claude Code · `claude/jolly-mccarthy-mdxlgp` (sin PR)
+- Objetivo: reanudar el proyecto; contrastar memoria con GitHub; avanzar la tarea P1 del Issue #13 (inventario de flujos/CTAs).
+- Cambios: memoria alineada con la realidad (PR #20 ya fusionado, `main` @ `963e364`; sin PRs abiertos; Issues abiertos: #13 y #16). Solo documentación.
+- Pruebas: `node tests/smoke.mjs` → OK. Inventario estático (script ad hoc) de 8 páginas → 0 formularios, 0 `javascript:`, 53 enlaces WhatsApp, 9 `tel:`, LinkedIn/Instagram 1 c/u, 92 enlaces relativos y 28 anclas sin rotos (único hallazgo = plantilla JS `SERVICE_PAGES`, falso positivo); 38 IDs de `openModal` existen en `MD`; 41 `target="_blank"` de portada con `rel` noopener. `curl` a incotic.com y github.io → sin respuesta (sin red hacia esos hosts). Navegador NO EJECUTADO: sin cambios en HTML.
+- Bloqueos: DNS/HTTPS y verificación del sitio publicado (responsable / red).
+- Pendiente: P2 del Issue #13; cambios de esta rama sin fusionar.
+- Siguiente acción: sección 4.
 
 ### 2026-11-28 · Claude Code · `fix/dominio-incotic` → PR #20
 - **Objetivo:** siguiente acción registrada: alinear el dominio `incotic.com` (Issue #16) sin el conflicto del PR #17.
