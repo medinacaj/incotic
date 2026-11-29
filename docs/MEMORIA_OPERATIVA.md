@@ -12,7 +12,7 @@ Decisiones confirmadas: `docs/DECISIONES.md`.
 
 ## 1. Estado actual
 
-**Actualizado:** 2026-11-28 · **Base:** `main` @ `963e364` (merge PR #20)
+**Actualizado:** 2026-11-28 · **Base:** `main` @ `75d77ee` (merge PR #21)
 
 | Aspecto | Estado | Evidencia |
 |---|---|---|
@@ -54,7 +54,7 @@ Decisiones confirmadas: `docs/DECISIONES.md`.
 1. **Responsable:** configurar el DNS de `incotic.com` siguiendo
    `docs/DOMINIO_NAMECHEAP_GITHUB_PAGES.md`; luego activar *Enforce HTTPS* en Settings → Pages.
 2. **Agente siguiente:** verificar en navegador real `https://incotic.com/`, las 7 rutas de servicio y la redirección
-   de `www`; registrar la evidencia en el Issue #16 y cerrarlo si cumple. El inventario P1 estático del Issue #13 ya está hecho (bitácora 2026-11-28); siguiente: P2 de WCAG manual, CWV, licencias de imágenes y protección de `main`.
+   de `www`; registrar la evidencia en el Issue #16 y cerrarlo si cumple. El inventario P1 estático del Issue #13 ya está hecho (bitácora 2026-11-28); siguiente: P2 de WCAG manual y CWV; imágenes auditadas en `docs/AUDITORIA_IMAGENES.md` (falta decisión del responsable); protección de `main` pendiente de él.
 
 ## 5. Verificación rápida
 
@@ -80,7 +80,15 @@ Formato obligatorio de cada entrada — copiar y completar:
 - Siguiente acción:
 ```
 
-### 2026-11-28 · Claude Code · `claude/jolly-mccarthy-mdxlgp` (sin PR)
+### 2026-11-29 · Claude Code · `claude/jolly-mccarthy-mdxlgp`
+- Objetivo: tarea P2 del Issue #13 — licencias de imágenes; intento de protección de `main`.
+- Cambios: `docs/AUDITORIA_IMAGENES.md` (19 fotos Unsplash hotlinkeadas, logo y og-image sin evidencia de autoría).
+- Pruebas: inspección estática con grep/file → hallazgos en el documento. Protección de `main`: `gh api PUT .../protection` → 403 (el proxy no permite escritura); NO aplicada, `protected: false` sigue vigente.
+- Bloqueos: el responsable debe activar la protección (ver sección 3) y confirmar autoría de logo/og-image; sin red hacia Unsplash.
+- Pendiente: fusión de esta rama (D-14).
+- Siguiente acción: sección 4.
+
+### 2026-11-28 · Claude Code · `claude/jolly-mccarthy-mdxlgp` → PR #21
 - Objetivo: reanudar el proyecto; contrastar memoria con GitHub; avanzar la tarea P1 del Issue #13 (inventario de flujos/CTAs).
 - Cambios: memoria alineada con la realidad (PR #20 ya fusionado, `main` @ `963e364`; sin PRs abiertos; Issues abiertos: #13 y #16). Solo documentación.
 - Pruebas: `node tests/smoke.mjs` → OK. Inventario estático (script ad hoc) de 8 páginas → 0 formularios, 0 `javascript:`, 53 enlaces WhatsApp, 9 `tel:`, LinkedIn/Instagram 1 c/u, 92 enlaces relativos y 28 anclas sin rotos (único hallazgo = plantilla JS `SERVICE_PAGES`, falso positivo); 38 IDs de `openModal` existen en `MD`; 41 `target="_blank"` de portada con `rel` noopener. `curl` a incotic.com y github.io → sin respuesta (sin red hacia esos hosts). Navegador NO EJECUTADO: sin cambios en HTML.
