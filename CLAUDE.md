@@ -31,9 +31,10 @@ Proyecto: sitio web estático de una sola página (`index.html`) para INCOTIC, e
   - Publicado en **GitHub Pages** tanto bajo `/incotic/` en github.io como bajo `/` con dominio propio: usar **rutas relativas** (`../logo.png`, `../index.html#x`), nunca rutas que empiecen con `/`
   - Al agregar un servicio: crear la página, enlazarla en el footer de `index.html`, en `SERVICE_PAGES` (JS) y en `sitemap.xml`
 - Pruebas: `node tests/smoke.mjs` (corre también en GitHub Actions, workflow "INCOTIC website QA")
-- Font Awesome 6.5.1 desde CDN Cloudflare
+- Font Awesome Free 6.5.1 como **subconjunto local** (`fonts/fa-*-subset.woff2` + bloque CSS al inicio del `<style>`): solo los íconos usados. Al usar un ícono nuevo, regenerar con `scripts/fa-subset.py` (instrucciones dentro) y reemplazar las reglas `.fa-*:before`; `tests/smoke.mjs` falla si falta alguno
+- **CSP por `<meta>`** en las 8 páginas: al agregar cualquier origen externo (script, fuente, imagen, iframe), añadirlo a la CSP de todas; ver `docs/AUDITORIA_RENDIMIENTO_SEGURIDAD.md`
 - Google Fonts: Figtree (300–900)
-- Logo embebido en base64
+- Logo desde `logo.png` (ruta relativa; ya no va en base64)
 - Canvas de partículas + 4 orbes flotantes animados
 - 38+ modales vía `var MD={...}` + `openModal(id)`
 - DIVs: siempre verificar que `<div` count == `</div>` count (actualmente 293)

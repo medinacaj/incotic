@@ -44,4 +44,13 @@ check('Canonical y og:url usan incotic.com', html.includes('rel="canonical" href
 check('Sitemap y robots usan incotic.com', xml.includes('<loc>https://incotic.com/</loc>') && read('robots.txt').includes('Sitemap: https://incotic.com/sitemap.xml'));
 check('Metadatos sin www antiguo', ![html, xml, read('robots.txt'), ...SLUGS.map(slug => read(`servicios/${slug}.html`))].some(s => s.includes('https://www.incotic.com')));
 check('Los 7 servicios usan canonical de incotic.com', SLUGS.every(slug => read(`servicios/${slug}.html`).includes(`<link rel="canonical" href="https://incotic.com/servicios/${slug}.html">`)));
+// Endurecimiento sin cabeceras HTTP (GitHub Pages no permite cabeceras propias): CSP y Referrer-Policy por <meta>
+const PAGES = ['index.html', ...SLUGS.map(slug => `servicios/${slug}.html`)];
+check('CSP <meta> en las 8 páginas, antes de cualquier recurso', PAGES.every(f => { const s = read(f); const i = s.indexOf('http-equiv="Content-Security-Policy"'); return i > 0 && i < s.indexOf('<link') && i < s.indexOf('<script'); }));
+check('CSP bloquea plugins y <base> ajenos', PAGES.every(f => /object-src 'none'; base-uri 'self'/.test(read(f))));
+check('Referrer-Policy en las 8 páginas', PAGES.every(f => read(f).includes('<meta name="referrer" content="strict-origin-when-cross-origin">')));
+check('Sin Font Awesome desde CDN: subconjunto local presente', !html.includes('cdnjs.cloudflare.com') && ['fonts/fa-solid-subset.woff2', 'fonts/fa-brands-subset.woff2', 'fonts/LICENSE-fontawesome.txt'].every(existsSync));
+check('Cada ícono fa-* usado tiene su regla en el subconjunto', (() => { const used = new Set([...html.matchAll(/\bfa[sb] fa-([a-z0-9-]+)\b/g)].map(m => m[1])); return [...used].every(i => html.includes(`.fa-${i}:before{content:`)); })());
+check('Logo servido desde logo.png (sin base64)', !html.includes('data:image/png;base64') && count(html, /src="logo\.png"/g) === 2);
+check('Fotos Unsplash con formato automático y decodificación asíncrona', [...html.matchAll(/<img src="https:\/\/images\.unsplash\.com[^>]*>/g)].every(m => m[0].includes('auto=format') && m[0].includes('decoding="async"')));
 console.log('Comprobaciones INCOTIC completadas.');
