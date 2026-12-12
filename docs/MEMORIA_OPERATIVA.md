@@ -86,7 +86,7 @@ Formato obligatorio de cada entrada — copiar y completar:
 - Siguiente acción:
 ```
 
-### 2026-12-12 · Claude Code · `claude/project-thread-5igihn` → PR (ver GitHub)
+### 2026-12-12 · Claude Code · `claude/project-thread-5igihn` → PR #25
 - Objetivo: sincronizar la memoria tras PR #22 y #24; Issue #13 — revisar Core Web Vitals y cabeceras de seguridad desde el código.
 - Cambios: memoria con base `1cbd3c9`, PR #22/#24 fusionados y PR #23 (borrador) anotado. `docs/AUDITORIA_RENDIMIENTO_SEGURIDAD.md` (14 controles). En el sitio: CSP y Referrer-Policy por `<meta>` en las 8 páginas; SRI en Font Awesome; Unsplash con `auto=format` y `decoding="async"`; scroll agrupado con `requestAnimationFrame`. 5 comprobaciones nuevas en `tests/smoke.mjs`.
 - Pruebas: `node tests/smoke.mjs` → OK (DIVs 293/293). `tests/browser-smoke.py` (Chromium preinstalado) → OK, 8 rutas y 320–1280 px. Script Playwright ad hoc → 0 violaciones CSP en 8 páginas; script y `<object>` de dominio ajeno inyectados → bloqueados. SRI: `sha512` del paquete npm 6.5.1 coincide con el de cdnjs. NO EJECUTADO: medición CWV real y cabeceras de producción (sin red hacia incotic.com, Unsplash ni cdnjs).
