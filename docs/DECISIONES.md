@@ -27,6 +27,7 @@ detalle viven en `CLAUDE.md`; aquí solo el *qué* y el *por qué*.
 | D-14 | 2026-10-10 | **Fusión a `main`:** solo con autorización explícita del responsable para esa tarea o sesión; nunca automática. | Protocolo D-12; el responsable autorizó fusiones caso a caso (PR #2–#10). | Confirmada |
 | D-15 | 2026-11-28 | **Memoria operativa persistente**: `docs/MEMORIA_OPERATIVA.md` es el índice único de estado y continuidad; se actualiza al cerrar cada tarea. | Instrucción del responsable; este registro. | Confirmada |
 | D-16 | 2026-10-10 | Testimonios actuales son **genéricos con aviso** "representativos"; reemplazar por reseñas reales o retirar la sección. | PR #4 proponía retirarlos (no adoptado). Falta decisión del responsable. | Abierta |
+| D-17 | 2026-12-12 | Font Awesome como **subconjunto local** (solo íconos usados) y logo desde `logo.png` en vez de base64; cerrar PR #23 por duplicar la plantilla de PR #22. | Instrucción del responsable ("Realiza lo recomendado", 2026-12-12) sobre `docs/AUDITORIA_RENDIMIENTO_SEGURIDAD.md` (CWV-02, CWV-03). PR #25. | Confirmada |
 
 ## Cómo agregar una decisión
 1. Añadir una fila con el siguiente ID libre, fecha ISO, decisión breve, fuente verificable y estado.

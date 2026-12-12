@@ -21,7 +21,7 @@ Decisiones confirmadas: `docs/DECISIONES.md`.
 | Riesgo dominio | Con `CNAME` activo, GitHub Pages redirige `medinacaj.github.io/incotic/` a `incotic.com`; si el DNS no está listo, el sitio puede no abrir. **No verificado.** | Issue #16 |
 | Pruebas | `tests/smoke.mjs` (estático) y `tests/browser-smoke.py` (Chromium, 8 rutas, 4 anchos) en CI. | `site-qa.yml`, `browser-qa.yml` |
 | Protección de `main` | `protected: false` (sin reglas de rama). | Issue #13 |
-| Seguridad en el navegador | CSP y Referrer-Policy por `<meta>` en las 8 páginas; SRI en Font Awesome (GitHub Pages no admite cabeceras propias). | `docs/AUDITORIA_RENDIMIENTO_SEGURIDAD.md` |
+| Seguridad en el navegador | CSP y Referrer-Policy por `<meta>` en las 8 páginas (GitHub Pages no admite cabeceras propias). Font Awesome local en subconjunto y logo desde `logo.png` (D-17). | `docs/AUDITORIA_RENDIMIENTO_SEGURIDAD.md` |
 | Plantillas de Issues | `.github/ISSUE_TEMPLATE/actualizacion-codex.yml` (PR #22, fusionado 2026-11-29). | PR #22 |
 | Vercel | Proyecto eliminado por el responsable (2026-10-19). | D-01 |
 
@@ -31,7 +31,6 @@ Decisiones confirmadas: `docs/DECISIONES.md`.
 |---|---|---|---|
 | Issue #16 | Dominio `incotic.com`. Metadatos ya alineados (PR #20 fusionado). | Falta DNS/HTTPS del responsable; no verificable desde el entorno. | El responsable configura DNS según `docs/DOMINIO_NAMECHEAP_GITHUB_PAGES.md` (no tocar MX/TXT). |
 | Issue #13 | Auditoría web v3.0. Hecho: P1 inventario (PR #21), imágenes (PR #24), CWV estático y cabeceras (`claude/project-thread-5igihn`). | Abierta. | WCAG 2.2 AA manual con teclado y lector de pantalla; CWV reales cuando haya dominio. |
-| PR #23 (borrador) | Plantilla Markdown de Issue para Codex; duplica en parte la plantilla YAML ya fusionada en PR #22. | Abierto, sin revisar. | Responsable: decidir si se fusiona o se cierra como supersedido por #22. |
 
 **Ramas antiguas sin PR abierto** (ya fusionadas o descartadas; no reutilizar): `fix/*`, `feat/sombras`,
 `feat/paginas-servicios`, `preview/temas`, `mejora-integral-web-2026-10` (PR #4 cerrado, referencia),
@@ -39,7 +38,7 @@ Decisiones confirmadas: `docs/DECISIONES.md`.
 `codex/incotic-browser-regression-20261115` (supersedida por PR #15), `governance/legal-tech-review-20261018`,
 `chore/multi-ai-handoff-2026-10`, `docs/readme-continuidad-20261121` (PR #18, fusionado vía #19),
 `docs/memoria-operativa` (PR #19, fusionado), `feat/incotic-gh-pages-custom-domain` (PR #17, reemplazado por PR #20),
-`claude/jolly-mccarthy-mdxlgp` (PR #21 y #24, fusionados).
+`claude/jolly-mccarthy-mdxlgp` (PR #21 y #24, fusionados), `chore/registro-actualizaciones-codex-20261129` (PR #23 cerrado: duplicaba PR #22, D-17).
 
 ## 3. Bloqueos y pendientes del responsable
 
@@ -52,7 +51,6 @@ Decisiones confirmadas: `docs/DECISIONES.md`.
 - [ ] Política de privacidad acorde a la Ley 21.719 (vigencia 1-dic-2026) — requiere validación profesional.
 - [ ] Activar protección de la rama `main` (Issue #13).
 - [ ] Confirmar autoría de `logo.png` y `og-image.jpg`; decidir fotos reales vs. Unsplash (`docs/AUDITORIA_IMAGENES.md`).
-- [ ] Decidir recomendaciones de rendimiento CWV-02 (Font Awesome) y CWV-03 (logo base64) de `docs/AUDITORIA_RENDIMIENTO_SEGURIDAD.md`.
 - [ ] Perfil de Google Business y Search Console (enviar `sitemap.xml` cuando el dominio esté activo).
 
 ## 4. Siguiente acción concreta
@@ -85,6 +83,14 @@ Formato obligatorio de cada entrada — copiar y completar:
 - Pendiente / cambios sin fusionar:
 - Siguiente acción:
 ```
+
+### 2026-12-12 (2) · Claude Code · `claude/project-thread-5igihn` → PR #25
+- Objetivo: aplicar lo recomendado (autorización del responsable): CWV-02, CWV-03 y cierre del PR #23.
+- Cambios: Font Awesome pasa de cdnjs a subconjunto local (`fonts/`, 45 íconos, `scripts/fa-subset.py` para regenerar, licencia incluida); cdnjs fuera de la CSP; logo desde `logo.png` (`index.html` 172 → 134 KB); D-17; `CLAUDE.md` actualizado; 3 comprobaciones nuevas en smoke (reemplazan la de SRI). PR #23 cerrado.
+- Pruebas: `node tests/smoke.mjs` → OK. `tests/browser-smoke.py` → OK. Playwright ad hoc → 0 violaciones CSP en 8 páginas; 71 íconos con glifo, fuentes FA `loaded`; logo 56×80 en nav y footer; capturas revisadas.
+- Bloqueos: ninguno nuevo.
+- Pendiente: fusión del PR #25 (D-14).
+- Siguiente acción: sección 4.
 
 ### 2026-12-12 · Claude Code · `claude/project-thread-5igihn` → PR #25
 - Objetivo: sincronizar la memoria tras PR #22 y #24; Issue #13 — revisar Core Web Vitals y cabeceras de seguridad desde el código.
