@@ -30,7 +30,7 @@ Estados según Issue #13: **Verificado**, **Implementado sin verificar**, **Pend
 | A11Y-07 | 2.1.1 Teclado | Modales de Términos y Privacidad: texto largo desplazable sin elementos enfocables; con teclado no se podía desplazar. | Si el cuerpo del modal tiene desplazamiento, recibe `tabindex="0"` y nombre. | axe `scrollable-region-focusable`: 0. | Verificado (local) | Bajo |
 | A11Y-08 | 1.1.1 / 4.1.2 | Nombres repetidos ("Hogares Hogares +"): la foto y el ícono `+` se leían dentro de cada tarjeta. 108 íconos decorativos expuestos. | Fotos de tarjetas y logos junto al texto "INCOTIC" con `alt=""`; todos los `<i class="fa…">` con `aria-hidden="true"`; canvas oculto. | Árbol de accesibilidad: "Hogares"; axe `image-redundant-alt`: 0. | Verificado (local) | Bajo |
 | A11Y-09 | 1.3.1 Estructura | El footer saltaba de `h2` a `h4`; botones flotantes fuera de toda región. | Footer con `h3`; botones flotantes en `<aside aria-label="Accesos rápidos">`. | axe `heading-order` y `region`: 0. | Verificado (local) | Bajo |
-| A11Y-10 | 2.2.2 Pausar, detener, ocultar | Fondo animado (partículas y orbes) y anillo del botón WhatsApp se mueven sin fin y no tienen control de pausa. Se desactivan con "reducir movimiento" del sistema y el canvas se pausa con la pestaña oculta. | **Decisión del responsable:** agregar un botón "Pausar animación", detener el fondo tras ~5 s, o mantenerlo (riesgo de no conformidad estricta). | Lectura de código. | Pendiente | Medio |
+| A11Y-10 | 2.2.2 Pausar, detener, ocultar | Fondo animado (partículas y orbes) y anillo del botón WhatsApp se mueven sin fin y no tienen control de pausa. Se desactivan con "reducir movimiento" del sistema y el canvas se pausa con la pestaña oculta. | **Aplicado** (decisión del responsable, 2026-12-13, D-18): botón flotante "Pausar animaciones" (`aria-pressed`) que detiene el canvas y todas las animaciones CSS; la preferencia se recuerda en `localStorage`. Se oculta con "reducir movimiento". | Chromium: el canvas deja de cambiar, el anillo de WhatsApp queda en pausa, la preferencia persiste al recargar; `browser-smoke.py`. | Verificado (local) | Bajo |
 | A11Y-11 | 4.1.2 / 1.3.1 | Las tarjetas son `div` con `role="button"` (asignado por JS): funcionan con Enter y Espacio, pero el lector anuncia todo el texto de la tarjeta como nombre y el `h3` interno deja de ser encabezado navegable. | Ninguna ahora (cambio de estructura amplio). Opción futura: título como `<button>` real y resto como texto. Validar con lector de pantalla. | Árbol de accesibilidad. | Pendiente (lector de pantalla) | Bajo |
 
 ## 2. Controles sin hallazgos
@@ -53,6 +53,5 @@ Estados según Issue #13: **Verificado**, **Implementado sin verificar**, **Pend
 ## 3. Pendiente (fuera del alcance automático)
 
 1. **Lector de pantalla físico:** NVDA + Firefox/Chrome en Windows y VoiceOver en iPhone, sobre tarjetas, modales y FAQ (A11Y-11).
-2. **Decisión A11Y-10** (animación del fondo).
-3. Repetir axe con red real cuando el dominio esté activo, para medir texto sobre fotos (Issue #16).
-4. Al cambiar colores: los botones con texto blanco usan `--blue-btn`; las etiquetas sobre colores vivos llevan texto oscuro. `tests/smoke.mjs` vigila estas reglas.
+2. Repetir axe con red real cuando el dominio esté activo, para medir texto sobre fotos (Issue #16).
+3. Al cambiar colores: los botones con texto blanco usan `--blue-btn`; las etiquetas sobre colores vivos llevan texto oscuro. `tests/smoke.mjs` vigila estas reglas.

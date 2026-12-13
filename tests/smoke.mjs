@@ -60,4 +60,5 @@ check('A11Y: sin texto blanco sobre verde WhatsApp (#25d366)', !html.includes('b
 check('A11Y: fotos de tarjetas decorativas (alt vacío; el texto visible nombra la tarjeta)', [...html.matchAll(/<img src="https:\/\/images\.unsplash\.com[^>]*>/g)].every(m => m[0].includes('alt=""')));
 check('A11Y: menú móvil se cierra con Escape y al salir el foco', html.includes("if(e.key==='Escape'&&navMobile.classList.contains('open'))") && html.includes("navMobile.addEventListener('focusout'"));
 check('A11Y: encabezados del footer sin saltar nivel (h3)', count(html, /<h4\b/g) === 0 && html.includes('.footer-col h3{'));
+check('A11Y: botón para pausar animaciones (WCAG 2.2.2)', html.includes('id="animToggle" aria-pressed="false"') && html.includes('.anim-paused *') && html.includes('window.setCanvasPaused'));
 console.log('Comprobaciones INCOTIC completadas.');

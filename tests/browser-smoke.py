@@ -41,6 +41,13 @@ with sync_playwright() as playwright:
     assert menu.get_attribute("aria-expanded") == "false", "Escape debe cerrar el menú móvil"
     assert page.evaluate("document.activeElement.id") == "navToggle", "Escape debe devolver el foco al botón del menú"
 
+    anim = page.locator("#animToggle")
+    anim.click()
+    assert anim.get_attribute("aria-pressed") == "true", "El botón debe pausar las animaciones"
+    assert page.evaluate("document.documentElement.classList.contains('anim-paused')")
+    anim.click()
+    assert anim.get_attribute("aria-pressed") == "false", "El botón debe reanudar las animaciones"
+
     legal = page.locator("button.footer-modal-action").first
     legal.scroll_into_view_if_needed()
     legal.focus()

@@ -557,6 +557,20 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:3rem 0 1.8
 }
 .fab-top.vis{opacity:1;visibility:visible;pointer-events:auto}
 .fab-top:hover{background:rgba(255,255,255,.18);color:var(--white)}
+/* Pausar animaciones (WCAG 2.2.2): íconos dibujados con CSS, sin glifos nuevos de Font Awesome */
+.fab-anim{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.1);backdrop-filter:blur(10px);
+  border:1px solid var(--line2);color:var(--grey);
+  display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;
+  transition:background .2s,color .2s;
+}
+.fab-anim:hover{background:rgba(255,255,255,.18);color:var(--white)}
+.fab-anim .ico-pause{width:3px;height:12px;background:currentColor;border-radius:1px;box-shadow:6px 0 0 currentColor;margin-right:6px}
+.fab-anim .ico-play{display:none;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;margin-left:3px}
+.fab-anim[aria-pressed="true"] .ico-pause{display:none}
+.fab-anim[aria-pressed="true"] .ico-play{display:block}
+.anim-paused *,.anim-paused *::before,.anim-paused *::after{animation-play-state:paused!important}
 
 /* ── MODALES ── */
 .modal{
@@ -677,6 +691,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:3rem 0 1.8
 /* movimiento reducido */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .fab-anim{display:none}
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none}
 }
@@ -1350,6 +1365,9 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:3rem 0 1.8
      FLOATING BUTTONS
 ════════════════════════════════ -->
 <aside class="fab-wrap" aria-label="Accesos rápidos">
+  <button type="button" class="fab-anim" id="animToggle" aria-pressed="false" aria-label="Pausar animaciones" title="Pausar animaciones">
+    <span class="ico-pause" aria-hidden="true"></span><span class="ico-play" aria-hidden="true"></span>
+  </button>
   <button class="fab-top" id="fabTop" aria-label="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
     <i aria-hidden="true" class="fas fa-chevron-up"></i>
   </button>
@@ -1454,6 +1472,7 @@ function toggleFaq(btn){
   if(!wasOpen){item.classList.add('open');btn.setAttribute('aria-expanded','true');}
 }
 
+var animPaused=false;
 /* ── Canvas particles + orbs ── */
 (function(){
   var c=document.getElementById('dotCanvas');
@@ -1541,9 +1560,23 @@ function toggleFaq(btn){
   draw();
   /* Pause when tab hidden to save resources */
   document.addEventListener('visibilitychange',function(){
-    if(document.hidden)cancelAnimationFrame(raf);else draw();
+    if(document.hidden)cancelAnimationFrame(raf);else if(!animPaused)draw();
   });
+  window.setCanvasPaused=function(p){cancelAnimationFrame(raf);if(!p)draw();};
 })();
+
+/* ── Pausar animaciones (WCAG 2.2.2): botón flotante; la preferencia se recuerda ── */
+function setAnimPaused(p){
+  animPaused=p;
+  document.documentElement.classList.toggle('anim-paused',p);
+  if(window.setCanvasPaused)window.setCanvasPaused(p);
+  var b=document.getElementById('animToggle');
+  b.setAttribute('aria-pressed',p?'true':'false');
+  b.title=p?'Reanudar animaciones':'Pausar animaciones';
+  try{localStorage.setItem('incotic-anim-paused',p?'1':'0');}catch(e){}
+}
+document.getElementById('animToggle').addEventListener('click',function(){setAnimPaused(!animPaused);});
+try{if(localStorage.getItem('incotic-anim-paused')==='1')setAnimPaused(true);}catch(e){}
 
 /* ── MODALS ── */
 var MD={

@@ -21,7 +21,7 @@ Decisiones confirmadas: `docs/DECISIONES.md`.
 | Riesgo dominio | Con `CNAME` activo, GitHub Pages redirige `medinacaj.github.io/incotic/` a `incotic.com`; si el DNS no está listo, el sitio puede no abrir. **No verificado.** | Issue #16 |
 | Pruebas | `tests/smoke.mjs` (estático) y `tests/browser-smoke.py` (Chromium, 8 rutas, 4 anchos) en CI. | `site-qa.yml`, `browser-qa.yml` |
 | Protección de `main` | `protected: false` (sin reglas de rama). | Issue #13 |
-| Accesibilidad | Auditoría WCAG 2.2 AA automática y con teclado: 9 correcciones (contraste, menú móvil, modales, íconos, imágenes). Pendiente lector de pantalla físico y decisión sobre la animación de fondo (A11Y-10). | `docs/AUDITORIA_ACCESIBILIDAD.md`, rama `claude/project-thread-vvo54e` |
+| Accesibilidad | Auditoría WCAG 2.2 AA automática y con teclado: 9 correcciones (contraste, menú móvil, modales, íconos, imágenes). Botón para pausar animaciones (D-18). Pendiente lector de pantalla físico. | `docs/AUDITORIA_ACCESIBILIDAD.md`, rama `claude/project-thread-vvo54e` |
 | Seguridad en el navegador | CSP y Referrer-Policy por `<meta>` en las 8 páginas (GitHub Pages no admite cabeceras propias). Font Awesome local en subconjunto y logo desde `logo.png` (D-17). | `docs/AUDITORIA_RENDIMIENTO_SEGURIDAD.md` |
 | Plantillas de Issues | `.github/ISSUE_TEMPLATE/actualizacion-codex.yml` (PR #22, fusionado 2026-11-29). | PR #22 |
 | Vercel | Proyecto eliminado por el responsable (2026-10-19). | D-01 |
@@ -52,7 +52,6 @@ Decisiones confirmadas: `docs/DECISIONES.md`.
 - [ ] Política de privacidad acorde a la Ley 21.719 (vigencia 1-dic-2026) — requiere validación profesional.
 - [ ] Activar protección de la rama `main` (Issue #13).
 - [ ] Confirmar autoría de `logo.png` y `og-image.jpg`; decidir fotos reales vs. Unsplash (`docs/AUDITORIA_IMAGENES.md`).
-- [ ] Decidir la animación de fondo sin control de pausa (A11Y-10, WCAG 2.2.2): botón de pausa, detenerla a los ~5 s o mantenerla.
 - [ ] Probar el sitio con un lector de pantalla (NVDA o VoiceOver), o autorizar que se contrate esa prueba.
 - [ ] Perfil de Google Business y Search Console (enviar `sitemap.xml` cuando el dominio esté activo).
 
@@ -61,7 +60,7 @@ Decisiones confirmadas: `docs/DECISIONES.md`.
 1. **Responsable:** configurar el DNS de `incotic.com` siguiendo
    `docs/DOMINIO_NAMECHEAP_GITHUB_PAGES.md`; luego activar *Enforce HTTPS* en Settings → Pages.
 2. **Agente siguiente:** verificar en navegador real `https://incotic.com/`, las 7 rutas de servicio y la redirección
-   de `www`; registrar la evidencia en el Issue #16 y cerrarlo si cumple. El inventario P1 estático del Issue #13 ya está hecho (bitácora 2026-11-28); CWV (estático) y cabeceras auditados en `docs/AUDITORIA_RENDIMIENTO_SEGURIDAD.md`; con el dominio activo, medir CWV reales y revisar la consola sin avisos de CSP (sección 3 de ese documento). WCAG 2.2 AA automático y con teclado hecho (`docs/AUDITORIA_ACCESIBILIDAD.md`); queda la prueba con lector de pantalla y la decisión A11Y-10.
+   de `www`; registrar la evidencia en el Issue #16 y cerrarlo si cumple. El inventario P1 estático del Issue #13 ya está hecho (bitácora 2026-11-28); CWV (estático) y cabeceras auditados en `docs/AUDITORIA_RENDIMIENTO_SEGURIDAD.md`; con el dominio activo, medir CWV reales y revisar la consola sin avisos de CSP (sección 3 de ese documento). WCAG 2.2 AA automático y con teclado hecho (`docs/AUDITORIA_ACCESIBILIDAD.md`); queda la prueba con lector de pantalla.
 
 ## 5. Verificación rápida
 
@@ -89,10 +88,11 @@ Formato obligatorio de cada entrada — copiar y completar:
 
 ### 2026-12-13 · Claude Code · `claude/project-thread-vvo54e` → PR #26
 - Objetivo: Issue #13 — revisión WCAG 2.2 AA (autorizada por el responsable).
-- Cambios: `docs/AUDITORIA_ACCESIBILIDAD.md` (11 hallazgos, 9 corregidos). En `index.html`: token `--blue-btn` para botones con texto blanco; texto oscuro en etiquetas, avatares y botones WhatsApp; píldoras de marcas al 70 %; menú móvil con Escape y cierre al perder el foco; "Volver arriba" no enfocable mientras está oculto; cuerpo de modales largos desplazable con teclado; `aria-hidden` en 108 íconos y en el canvas; `alt=""` en fotos de tarjetas y logos junto al texto; footer `h4`→`h3`; botones flotantes en `<aside>` (DIVs 293 → 292). 6 comprobaciones nuevas en `tests/smoke.mjs` y 1 caso nuevo en `tests/browser-smoke.py`. `CLAUDE.md` con reglas de accesibilidad.
+- Cambios: `docs/AUDITORIA_ACCESIBILIDAD.md` (11 hallazgos, 10 corregidos). En `index.html`: token `--blue-btn` para botones con texto blanco; texto oscuro en etiquetas, avatares y botones WhatsApp; píldoras de marcas al 70 %; menú móvil con Escape y cierre al perder el foco; "Volver arriba" no enfocable mientras está oculto; cuerpo de modales largos desplazable con teclado; `aria-hidden` en 108 íconos y en el canvas; `alt=""` en fotos de tarjetas y logos junto al texto; footer `h4`→`h3`; botones flotantes en `<aside>` (DIVs 293 → 292). 6 comprobaciones nuevas en `tests/smoke.mjs` y 1 caso nuevo en `tests/browser-smoke.py`. `CLAUDE.md` con reglas de accesibilidad.
 - Pruebas: `node tests/smoke.mjs` → OK. `tests/browser-smoke.py` → OK. axe-core 4 (WCAG 2.0/2.1/2.2 A-AA + buenas prácticas) en 8 páginas × 1280/390 px → 0 violaciones (antes: 4 reglas, 22 nodos de contraste en portada); en los 38 modales → 0 (antes: 36 contraste + 1 desplazamiento). Recorrido con Tab: foco visible y no tapado en todos los elementos. NO EJECUTADO: lector de pantalla físico; fotos Unsplash sin red.
 - Bloqueos: ninguno nuevo.
-- Pendiente: fusión del PR (D-14); decisión A11Y-10.
+- Pendiente: fusión del PR (D-14).
+- Actualización: el responsable eligió el botón de pausa (A11Y-10, D-18); agregado en el mismo PR. axe 0 violaciones; Tab con foco visible; `browser-smoke.py` con caso nuevo → OK.
 - Siguiente acción: sección 4.
 
 ### 2026-12-12 (2) · Claude Code · `claude/project-thread-5igihn` → PR #25
