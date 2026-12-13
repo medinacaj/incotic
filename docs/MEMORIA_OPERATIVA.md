@@ -87,7 +87,7 @@ Formato obligatorio de cada entrada — copiar y completar:
 - Siguiente acción:
 ```
 
-### 2026-12-13 · Claude Code · `claude/project-thread-vvo54e` → PR pendiente de número
+### 2026-12-13 · Claude Code · `claude/project-thread-vvo54e` → PR #26
 - Objetivo: Issue #13 — revisión WCAG 2.2 AA (autorizada por el responsable).
 - Cambios: `docs/AUDITORIA_ACCESIBILIDAD.md` (11 hallazgos, 9 corregidos). En `index.html`: token `--blue-btn` para botones con texto blanco; texto oscuro en etiquetas, avatares y botones WhatsApp; píldoras de marcas al 70 %; menú móvil con Escape y cierre al perder el foco; "Volver arriba" no enfocable mientras está oculto; cuerpo de modales largos desplazable con teclado; `aria-hidden` en 108 íconos y en el canvas; `alt=""` en fotos de tarjetas y logos junto al texto; footer `h4`→`h3`; botones flotantes en `<aside>` (DIVs 293 → 292). 6 comprobaciones nuevas en `tests/smoke.mjs` y 1 caso nuevo en `tests/browser-smoke.py`. `CLAUDE.md` con reglas de accesibilidad.
 - Pruebas: `node tests/smoke.mjs` → OK. `tests/browser-smoke.py` → OK. axe-core 4 (WCAG 2.0/2.1/2.2 A-AA + buenas prácticas) en 8 páginas × 1280/390 px → 0 violaciones (antes: 4 reglas, 22 nodos de contraste en portada); en los 38 modales → 0 (antes: 36 contraste + 1 desplazamiento). Recorrido con Tab: foco visible y no tapado en todos los elementos. NO EJECUTADO: lector de pantalla físico; fotos Unsplash sin red.
