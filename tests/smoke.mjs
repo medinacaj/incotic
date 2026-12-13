@@ -53,4 +53,11 @@ check('Sin Font Awesome desde CDN: subconjunto local presente', !html.includes('
 check('Cada ícono fa-* usado tiene su regla en el subconjunto', (() => { const used = new Set([...html.matchAll(/\bfa[sb] fa-([a-z0-9-]+)\b/g)].map(m => m[1])); return [...used].every(i => html.includes(`.fa-${i}:before{content:`)); })());
 check('Logo servido desde logo.png (sin base64)', !html.includes('data:image/png;base64') && count(html, /src="logo\.png"/g) === 2);
 check('Fotos Unsplash con formato automático y decodificación asíncrona', [...html.matchAll(/<img src="https:\/\/images\.unsplash\.com[^>]*>/g)].every(m => m[0].includes('auto=format') && m[0].includes('decoding="async"')));
+// Accesibilidad (docs/AUDITORIA_ACCESIBILIDAD.md): regresiones detectadas por axe-core y revisión con teclado
+check('A11Y: íconos Font Awesome ocultos a lectores de pantalla', count(html, /<i class="/g) === 0 && count(html, /<i aria-hidden="true" class="/g) > 0);
+check('A11Y: botones azules con texto blanco usan --blue-btn (contraste 4.7:1)', html.includes('--blue-btn:#0071e3') && /\.btn-primary\{[^}]*background:var\(--blue-btn\)/.test(html) && /\.nav-cta\{[^}]*background:var\(--blue-btn\)/.test(html));
+check('A11Y: sin texto blanco sobre verde WhatsApp (#25d366)', !html.includes('background:#25d366;color:#fff'));
+check('A11Y: fotos de tarjetas decorativas (alt vacío; el texto visible nombra la tarjeta)', [...html.matchAll(/<img src="https:\/\/images\.unsplash\.com[^>]*>/g)].every(m => m[0].includes('alt=""')));
+check('A11Y: menú móvil se cierra con Escape y al salir el foco', html.includes("if(e.key==='Escape'&&navMobile.classList.contains('open'))") && html.includes("navMobile.addEventListener('focusout'"));
+check('A11Y: encabezados del footer sin saltar nivel (h3)', count(html, /<h4\b/g) === 0 && html.includes('.footer-col h3{'));
 console.log('Comprobaciones INCOTIC completadas.');

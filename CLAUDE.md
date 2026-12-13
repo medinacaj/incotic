@@ -37,7 +37,7 @@ Proyecto: sitio web estático de una sola página (`index.html`) para INCOTIC, e
 - Logo desde `logo.png` (ruta relativa; ya no va en base64)
 - Canvas de partículas + 4 orbes flotantes animados
 - 38+ modales vía `var MD={...}` + `openModal(id)`
-- DIVs: siempre verificar que `<div` count == `</div>` count (actualmente 293)
+- DIVs: siempre verificar que `<div` count == `</div>` count (actualmente 292)
 
 ### Secciones (orden)
 1. `#inicio` — Hero
@@ -64,6 +64,7 @@ Hero: 4 métricas (proyectos, uptime objetivo, garantía, tiempo de respuesta).
 --grey:     #b4b9c2
 --grey2:    #8e8e93   (cumple contraste AA sobre negro)
 --blue:     #2997ff
+--blue-btn: #0071e3   (fondo de botones con texto blanco: 4.7:1; --blue sobre blanco no cumple AA)
 --green:    #30d158
 --line:     rgba(255,255,255,.14)
 --line2:    rgba(255,255,255,.24)
@@ -79,6 +80,15 @@ Hero: 4 métricas (proyectos, uptime objetivo, garantía, tiempo de respuesta).
 **Estilo:** inspirado en Apple.com — oscuro suave (gris azulado), minimalista, espacioso.
 Todas las secciones usan el gradiente oscuro `#0d1117 → #121c2b`.
 En `#por-que` y `#faq` solo las **tarjetas** son claras (blancas, texto `#1d1d1f`); bloque "TARJETAS CLARAS". El fondo de la sección no se aclara.
+
+---
+
+## Accesibilidad (WCAG 2.2 AA) — ver `docs/AUDITORIA_ACCESIBILIDAD.md`
+
+- Íconos Font Awesome siempre con `aria-hidden="true"`; si el ícono es el único contenido, el enlace/botón lleva `aria-label`.
+- Fotos dentro de tarjetas: `alt=""` (el texto visible ya nombra la tarjeta).
+- Texto blanco solo sobre fondos con ≥4.5:1 (`--blue-btn`, no `--blue`); etiquetas sobre colores vivos y botón WhatsApp `#25d366` con texto oscuro.
+- Todo elemento interactivo nuevo: operable con teclado, foco visible y ≥24 px (o con espacio suficiente).
 
 ---
 
@@ -111,7 +121,7 @@ En `#por-que` y `#faq` solo las **tarjetas** son claras (blancas, texto `#1d1d1f
 **TODAS las cards con modal llevan `.card-plus` en la esquina inferior derecha — EXCEPTO las cards de partners/marcas.**
 
 ```html
-<div class="card-plus"><i class="fas fa-plus"></i></div>
+<div class="card-plus"><i aria-hidden="true" class="fas fa-plus"></i></div>
 ```
 
 ```css
@@ -147,12 +157,12 @@ Todos los modales (excepto `tyc` y `privacidad`) terminan con un botón verde:
 ```html
 <div class="sol-card rv" style="--c:#COLOR" onclick="openModal('ID')">
   <div class="sol-img">
-    <img src="URL" alt="ALT" loading="lazy">
+    <img src="URL" alt="" loading="lazy">
     <div class="sol-img-overlay"></div>
     <div class="sol-overlay-footer">
       <span class="sol-badge" style="background:#COLOR">LABEL</span>
     </div>
-    <div class="card-plus"><i class="fas fa-plus"></i></div>
+    <div class="card-plus"><i aria-hidden="true" class="fas fa-plus"></i></div>
   </div>
   <div class="sol-body"><p>Descripción corta.</p></div>
 </div>
@@ -161,13 +171,13 @@ Todos los modales (excepto `tyc` y `privacidad`) terminan con un botón verde:
 ### Sector-card
 ```html
 <div class="sector-card rv" style="--c:#COLOR" onclick="openModal('ID')">
-  <img src="URL" alt="ALT" loading="lazy">
+  <img src="URL" alt="" loading="lazy">
   <div class="sector-overlay">
     <div class="sector-overlay-footer">
-      <div class="sector-icon-wrap"><i class="fas fa-ICON"></i></div>
+      <div class="sector-icon-wrap"><i aria-hidden="true" class="fas fa-ICON"></i></div>
       <h3>Nombre</h3>
     </div>
-    <div class="card-plus"><i class="fas fa-plus"></i></div>
+    <div class="card-plus"><i aria-hidden="true" class="fas fa-plus"></i></div>
   </div>
 </div>
 ```
@@ -175,14 +185,14 @@ Todos los modales (excepto `tyc` y `privacidad`) terminan con un botón verde:
 ### Meto-card
 ```html
 <div class="meto-card rv" style="--c:#COLOR;--delay:Xs" onclick="openModal('ID')">
-  <div class="meto-img"><img src="URL" alt="ALT" loading="lazy"></div>
+  <div class="meto-img"><img src="URL" alt="" loading="lazy"></div>
   <div class="meto-num">01</div>
   <div class="meto-body">
     <div class="meto-step">Paso 01</div>
     <h3>Título</h3>
     <p>Descripción.</p>
   </div>
-  <div class="card-plus"><i class="fas fa-plus"></i></div>
+  <div class="card-plus"><i aria-hidden="true" class="fas fa-plus"></i></div>
 </div>
 ```
 
@@ -190,11 +200,11 @@ Todos los modales (excepto `tyc` y `privacidad`) terminan con un botón verde:
 ```html
 <div class="comp-card rv" style="--c:#COLOR" onclick="openModal('ID')">
   <div class="comp-card-header">
-    <div class="comp-icon"><i class="fas fa-ICON"></i></div>
+    <div class="comp-icon"><i aria-hidden="true" class="fas fa-ICON"></i></div>
     <h3>Título</h3>
   </div>
   <p>Descripción.</p>
-  <div class="card-plus"><i class="fas fa-plus"></i></div>
+  <div class="card-plus"><i aria-hidden="true" class="fas fa-plus"></i></div>
 </div>
 ```
 
